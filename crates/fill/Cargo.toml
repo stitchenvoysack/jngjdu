@@ -1,0 +1,26 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+[package]
+name = "truefill-fill"
+version = "0.1.1"
+edition.workspace = true
+rust-version.workspace = true
+license = "Apache-2.0"
+publish = false
+description = "True fill: what a bar test's orders would really have paid, replayed on a recorded order book."
+
+[dependencies]
+truefill-core = { path = "../core" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+# The order book exchange simulator (Apache 2.0), pinned to one commit. `sim.rs` is the only file that names it.
+# Its name must not reach anything a user reads (licence section 6): no message, no field, no serialised value.
+monte-simulator = { git = "https://github.com/monad-xyz/monte", rev = "9ce2dc5234362d7e1805176c7a60e006c2b54e42" }
+monte-core = { git = "https://github.com/monad-xyz/monte", rev = "9ce2dc5234362d7e1805176c7a60e006c2b54e42" }
+monte-engine = { git = "https://github.com/monad-xyz/monte", rev = "9ce2dc5234362d7e1805176c7a60e006c2b54e42" }
+monte-execution = { git = "https://github.com/monad-xyz/monte", rev = "9ce2dc5234362d7e1805176c7a60e006c2b54e42" }
+monte-feed = { git = "https://github.com/monad-xyz/monte", rev = "9ce2dc5234362d7e1805176c7a60e006c2b54e42" }
+
+[dev-dependencies]
+# Only to read the gzip recordings the tests run on.
+flate2 = "1"

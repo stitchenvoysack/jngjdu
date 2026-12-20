@@ -1,0 +1,18 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+[build-system]
+requires = ["maturin>=1.7,<2"]
+build-backend = "maturin"
+
+[project]
+name = "truefill"
+version = "0.1.1"
+description = "Write a trading bot in Python and test it on past candles. The library behind the Truefill app."
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+readme = "python/README.md"
+
+[tool.maturin]
+manifest-path = "crates/py/Cargo.toml"
+python-source = "python"
+module-name = "truefill._core"
+features = ["pyo3/extension-module"]
